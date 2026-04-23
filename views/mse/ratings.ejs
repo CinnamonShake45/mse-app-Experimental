@@ -1,0 +1,40 @@
+<%- include('../partials/header') %>
+
+<h1>My Performance Ratings</h1>
+
+<% if (ratings && ratings.length) { %>
+  <div class="rating-summary-large">
+    <h3>Overall Average Rating: 
+      <span class="avg-rating"><%= (ratings.reduce((sum,r) => sum + r.overallRating,0)/ratings.length).toFixed(1) %> / 5</span>
+    </h3>
+  </div>
+  
+  <div class="table-responsive">
+    <table class="data-table">
+      <thead>
+        <tr><th>Order</th><th>Timeliness</th><th>Quality</th><th>Communication</th><th>Overall</th><th>Comment</th><th>Rated On</th></tr>
+      </thead>
+      <tbody>
+        <% ratings.forEach(rating => { %>
+          <tr>
+            <td><%= rating.orderId.description %></td>
+            <td><%= rating.timelinessScore %> / 5</td>
+            <td><%= rating.qualityScore %> / 5</td>
+            <td><%= rating.communicationScore ? rating.communicationScore + ' / 5' : '-' %></td>
+            <td><strong><%= rating.overallRating.toFixed(1) %></strong></td>
+            <td><%= rating.comment || '-' %></td>
+            <td><%= rating.createdAt.toDateString() %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } else { %>
+  <div class="empty-state-full">
+    <p>You haven't received any ratings yet.</p>
+    <p>Complete your approved orders on time with good quality to earn ratings.</p>
+    <a href="/mse/orders/open" class="btn btn-primary">Browse Open Orders</a>
+  </div>
+<% } %>
+
+<%- include('../partials/footer') %>

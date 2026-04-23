@@ -1,0 +1,35 @@
+<%- include('../../partials/header') %>
+
+<div class="page-header">
+  <h1>Pending MSE Registrations</h1>
+  <a href="/mse/dashboard" class="btn btn-secondary">← Back to Dashboard</a>
+</div>
+
+<h1>Open Orders for Bidding</h1>
+
+<div class="orders-grid">
+  <% orders.forEach(order => { %>
+    <div class="order-card">
+      <h3><%= order.description %></h3>
+      <div class="order-details">
+        <p><strong>Total Quantity:</strong> <%= order.totalQuantity %></p>
+        <p><strong>Price per Unit:</strong> ₹<%= order.pricePerUnit %></p>
+        <p><strong>Deadline:</strong> <%= order.deadline.toDateString() %></p>
+        <p><strong>Status:</strong> <span class="badge badge-<%= order.status %>"><%= order.status %></span></p>
+      </div>
+      <form action="/mse/selections" method="POST" class="select-form">
+        <input type="hidden" name="orderId" value="<%= order._id %>">
+        <div class="form-group">
+          <label for="qty_<%= order._id %>">Quantity you can supply:</label>
+          <input type="number" id="qty_<%= order._id %>" name="selectedQuantity" min="1" max="<%= order.totalQuantity %>" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Place Selection</button>
+      </form>
+    </div>
+  <% }) %>
+  <% if (orders.length === 0) { %>
+    <div class="empty-state-full">No open orders available at the moment. Check back later.</div>
+  <% } %>
+</div>
+
+<%- include('../../partials/footer') %>

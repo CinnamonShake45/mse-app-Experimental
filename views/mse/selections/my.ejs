@@ -1,0 +1,41 @@
+<%- include('../../partials/header') %>
+
+<div class="page-header">
+  <h1>Pending MSE Registrations</h1>
+  <a href="/mse/dashboard" class="btn btn-secondary">← Back to Dashboard</a>
+</div>
+
+<h1>My Selections</h1>
+
+<div class="table-responsive">
+  <table class="data-table">
+    <thead>
+      <tr><th>Order</th><th>Selected Quantity</th><th>Price (Total)</th><th>Status</th><th>Admin Approved At</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+      <% selections.forEach(sel => { %>
+        <tr>
+          <td><%= sel.orderId.description %></td>
+          <td><%= sel.selectedQuantity %></td>
+          <td>₹<%= sel.selectedQuantity * sel.orderId.pricePerUnit %></td>
+          <td><span class="badge badge-<%= sel.status %>"><%= sel.status %></span></td>
+          <td><%= sel.adminApprovedAt ? sel.adminApprovedAt.toDateString() : '-' %></td>
+          <td>
+            <% if (sel.status === 'approved') { %>
+              <form action="/mse/selections/<%= sel._id %>/complete?_method=PUT" method="POST">
+                <button type="submit" class="btn-small btn-success" onclick="return confirm('Mark this as completed?')">Mark Complete</button>
+              </form>
+            <% } else if (sel.status === 'completed') { %>
+              <span class="badge-completed">✓ Completed</span>
+            <% } %>
+          </td>
+        </tr>
+      <% }) %>
+      <% if (selections.length === 0) { %>
+        <tr><td colspan="6" class="empty-state">You haven't placed any selections yet. <a href="/mse/orders/open">Browse open orders</a></td></tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../../partials/footer') %>

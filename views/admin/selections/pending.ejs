@@ -1,0 +1,39 @@
+<%- include('../../partials/header') %>
+
+<div class="page-header">
+  <h1>Pending Selections for Approval</h1>
+  <a href="/admin/dashboard" class="btn btn-secondary">← Back to Dashboard</a>
+</div>
+
+<h1>Pending Selections for Approval</h1>
+
+<div class="table-responsive">
+  <table class="data-table">
+    <thead>
+      <tr><th>Order</th><th>MSE (Business)</th><th>Requested Quantity</th><th>Price (Total)</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      <% selections.forEach(sel => { %>
+        <tr>
+          <td><%= sel.orderId.description %></td>
+          <td><%= sel.mseId.businessName %> (<%= sel.mseId.name %>)</td>
+          <td><%= sel.selectedQuantity %></td>
+          <td>₹<%= sel.selectedQuantity * sel.orderId.pricePerUnit %></td>
+          <td class="action-buttons">
+            <form action="/admin/selections/<%= sel._id %>/approve?_method=PUT" method="POST" style="display:inline">
+              <button type="submit" class="btn-small btn-success">Approve</button>
+            </form>
+            <form action="/admin/selections/<%= sel._id %>/reject?_method=PUT" method="POST" style="display:inline">
+              <button type="submit" class="btn-small btn-danger">Reject</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+      <% if (selections.length === 0) { %>
+        <tr><td colspan="5" class="empty-state">No pending selections</td></tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../../partials/footer') %>

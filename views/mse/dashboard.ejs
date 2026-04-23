@@ -1,0 +1,83 @@
+<%- include('../partials/header') %>
+
+<div class="dashboard-header">
+  <h1>MSE Dashboard</h1>
+  <p>Welcome, <%= user.businessName || user.name %></p>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <h3>Open Orders</h3>
+    <div class="stat-number"><%= selections.filter(s => s.status === 'pending').length %></div>
+    <a href="/mse/orders/open" class="btn-small">Browse</a>
+  </div>
+  <div class="stat-card">
+    <h3>Approved Selections</h3>
+    <div class="stat-number"><%= selections.filter(s => s.status === 'approved').length %></div>
+    <a href="/mse/selections/my" class="btn-small">View</a>
+  </div>
+  <div class="stat-card">
+    <h3>Completed Orders</h3>
+    <div class="stat-number"><%= selections.filter(s => s.status === 'completed').length %></div>
+  </div>
+</div>
+
+<div class="dashboard-sections">
+  <section>
+    <h2>📦 My Recent Selections</h2>
+    <div class="table-responsive">
+      <table class="data-table">
+        <thead><tr><th>Order</th><th>Quantity</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody>
+          <% selections.slice(0,5).forEach(sel => { %>
+            <tr>
+              <td><%= sel.orderId.description %></td>
+              <td><%= sel.selectedQuantity %></td>
+              <td><span class="badge badge-<%= sel.status %>"><%= sel.status %></span></td>
+              <td>
+                <% if (sel.status === 'approved') { %>
+                  <form action="/mse/selections/<%= sel._id %>/complete?_method=PUT" method="POST">
+                    <button type="submit" class="btn-small btn-success">Mark Complete</button>
+                  </form>
+                <% } %>
+              </td>
+            </tr>
+          <% }) %>
+          <% if (selections.length === 0) { %>
+            <tr><td colspan="4" class="empty-state">No selections yet. <a href="/mse/orders/open">Browse open orders</a></td></tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  
+  <section>
+    <h2>⭐ My Ratings</h2>
+    <% if (ratings && ratings.length) { %>
+      <div class="rating-summary">
+        Average: <strong><%= (ratings.reduce((sum,r) => sum + r.overallRating,0)/ratings.length).toFixed(1) %> / 5</strong>
+      </div>
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead><tr><th>Order</th><th>Timeliness</th><th>Quality</th><th>Overall</th><th>Comment</th></tr></thead>
+          <tbody>
+            <% ratings.slice(0,5).forEach(r => { %>
+              <tr>
+                <td><%= r.orderId.description %></td>
+                <td><%= r.timelinessScore %></td>
+                <td><%= r.qualityScore %></td>
+                <td><%= r.overallRating.toFixed(1) %></td>
+                <td><%= r.comment || '-' %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+      <a href="/mse/ratings" class="btn-small">View all ratings</a>
+    <% } else { %>
+      <p class="empty-state">No ratings yet. Complete orders to get rated.</p>
+    <% } %>
+  </section>
+</div>
+
+<%- include('../partials/footer') %>

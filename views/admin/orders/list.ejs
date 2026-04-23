@@ -1,0 +1,36 @@
+<%- include('../../partials/header') %>
+
+<div class="page-header">
+  <h1>Pending Selections for Approval</h1>
+  <a href="/admin/dashboard" class="btn btn-secondary">← Back to Dashboard</a>
+</div>
+
+<div class="page-header">
+  <h1>All Orders</h1>
+  <a href="/admin/orders/create" class="btn btn-primary">+ New Order</a>
+</div>
+
+<div class="table-responsive">
+  <table class="data-table">
+    <thead>
+      <tr><th>Description</th><th>Quantity</th><th>Price/Unit</th><th>Deadline</th><th>Status</th><th>Created</th></tr>
+    </thead>
+    <tbody>
+      <% orders.forEach(order => { %>
+        <tr>
+          <td><%= order.description %></td>
+          <td><%= order.totalQuantity %></td>
+          <td>₹<%= order.pricePerUnit %></td>
+          <td><%= order.deadline.toDateString() %></td>
+          <td><span class="badge badge-<%= order.status %>"><%= order.status %></span></td>
+          <td><%= order.createdAt.toDateString() %></td>
+        </tr>
+      <% }) %>
+      <% if (orders.length === 0) { %>
+        <tr><td colspan="6" class="empty-state">No orders found</td></tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../../partials/footer') %>

@@ -1,0 +1,42 @@
+<%- include('partials/header') %>
+<div class="auth-container">
+  <div class="auth-card">
+    <h2>MSE Registration</h2>
+    <p class="subtitle">Join our platform to get bulk orders</p>
+    
+    <form action="/auth/register" method="POST">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" placeholder="Your name" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="businessName">Business Name</label>
+        <input type="text" id="businessName" name="businessName" placeholder="Your business name" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Create a strong password" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="registrationId">Registration ID (UDYAM / GST)</label>
+        <input type="text" id="registrationId" name="registrationId" placeholder="UDYAM-XX-00-0000000" required>
+        <small>This helps us verify your business.</small>
+      </div>
+      
+      <button type="submit" class="btn btn-primary btn-block">Register</button>
+    </form>
+    
+    <p class="auth-footer">
+      Already have an account? <a href="/auth/login">Login</a>
+    </p>
+  </div>
+</div>
+<%- include('partials/footer') %>
